@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Laptop Buyer's Guide - Premium Inspector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f111a;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(56, 189, 248, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(22, 25, 37, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-header {
+            background: rgba(15, 17, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .radio-btn:checked+.radio-label {
+            border-color: currentColor;
+            background: rgba(var(--color-rgb), 0.15);
+            box-shadow: 0 0 15px rgba(var(--color-rgb), 0.3);
+            transform: translateY(-2px);
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        .modal-active {
+            overflow: hidden;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                transform: translateY(10%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-slide {
+            animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body class="text-slate-200 min-h-screen pb-32">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 glass-header px-4 py-4 md:py-5 shadow-2xl">
+        <div class="max-w-3xl mx-auto flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1
+                        class="text-2xl font-extrabold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent drop-shadow-sm">
+                        Laptop Inspector</h1>
+                    <p class="text-[11px] font-medium text-indigo-300/70 tracking-wide uppercase mt-0.5">Ultimate
+                        Protection Guide</p>
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                    <span id="progress-chip"
+                        class="text-[11px] font-bold uppercase tracking-widest bg-indigo-500/10 text-indigo-300 px-3 py-1.5 rounded-full border border-indigo-500/20 shadow-inner">0
+                        / 25 Done</span>
+                </div>
+            </div>
+            <div class="bg-slate-800/50 h-2 rounded-full overflow-hidden border border-slate-700/50 shadow-inner">
+                <div id="progress-bar"
+                    class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full transition-all duration-500 ease-out shadow-[0_0_10px_rgba(168,85,247,0.5)]"
+                    style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto p-4 md:p-6 mt-2">
+
+        <!-- Prep Step -->
+        <div class="glass-card rounded-3xl p-5 md:p-6 border-l-4 border-l-pink-500 mb-8 relative overflow-hidden group">
+            <div
+                class="absolute top-0 right-0 bg-gradient-to-bl from-pink-500 to-rose-600 text-white text-[10px] sm:text-xs font-bold px-4 py-1.5 rounded-bl-2xl uppercase tracking-widest shadow-lg">
+                Preparation</div>
+
+            <div class="flex items-center gap-3 mb-3 mt-1">
+                <div
+                    class="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center border border-pink-500/20">
+                    <svg class="w-5 h-5 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h2 class="font-bold text-white text-lg md:text-xl">Essential USB Tools</h2>
+            </div>
+
+            <p class="text-sm md:text-base text-slate-300 mb-5 leading-relaxed">Sellers might not have internet or might
+                push you to buy quickly. Download these small, free Windows apps onto a USB Flash Drive at home before
+                you meet the seller.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-700/50 flex flex-col gap-1">
+                    <span class="text-pink-400 font-bold text-sm flex items-center gap-2">
+                        <div class="w-1.5 h-1.5 rounded-full bg-pink-400"></div>CPU-Z & GPU-Z
+                    </span>
+                    <span class="text-xs text-slate-400">Verifies true processor name & detects fake hardware
+                        wrappers.</span>
+                </div>
+                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-700/50 flex flex-col gap-1">
+                    <span class="text-pink-400 font-bold text-sm flex items-center gap-2">
+                        <div class="w-1.5 h-1.5 rounded-full bg-pink-400"></div>CrystalDiskInfo
+                    </span>
+                    <span class="text-xs text-slate-400">Reads the internal health and lifespan of the Storage
+                        SSD/HDD.</span>
+                </div>
+                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-700/50 flex flex-col gap-1">
+                    <span class="text-pink-400 font-bold text-sm flex items-center gap-2">
+                        <div class="w-1.5 h-1.5 rounded-full bg-pink-400"></div>HWiNFO
+                    </span>
+                    <span class="text-xs text-slate-400">Monitors deepest thermal sensors to catch severe
+                        overheating.</span>
+                </div>
+                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-700/50 flex flex-col gap-1">
+                    <span class="text-pink-400 font-bold text-sm flex items-center gap-2">
+                        <div class="w-1.5 h-1.5 rounded-full bg-pink-400"></div>IsMyLcdOK
+                    </span>
+                    <span class="text-xs text-slate-400">Flashes solid colors to reveal hidden screen burns & dead
+                        pixels.</span>
+                </div>
+            </div>
+
+            <label
+                class="flex items-center gap-4 cursor-pointer p-4 rounded-2xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/60 transition-colors active:scale-[0.98]">
+                <input type="checkbox" id="usb-ready" class="peer">
+                <div
+                    class="min-w-[28px] h-7 rounded-xl border-2 border-slate-500 flex items-center justify-center peer-checked:bg-gradient-to-r peer-checked:from-pink-500 peer-checked:to-rose-500 peer-checked:border-transparent transition-all shadow-inner bg-slate-900">
+                    <svg class="w-4 h-4 text-white opacity-0 peer-checked:opacity-100 transition-opacity drop-shadow-md"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <span
+                    class="text-sm md:text-base font-semibold text-slate-200 peer-checked:text-white transition-colors">I
+                    confirm my USB drive is ready to go</span>
+            </label>
+        </div>
+
+        <div id="checklist-container" class="space-y-5 md:space-y-6">
+            <!-- Populated via JS -->
+        </div>
+    </main>
+
+    <!-- Final Result Modal -->
+    <div id="result-modal"
+        class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-xl transition-opacity">
+        <div
+            class="glass-card w-full max-w-2xl rounded-[2rem] p-6 md:p-8 shadow-2xl border-t border-white/10 animate-slide overflow-y-auto max-h-[90vh]">
+
+            <div class="flex flex-col items-center text-center mb-8">
+                <div id="verdict-icon"
+                    class="mb-5 text-[5rem] sm:text-[6rem] drop-shadow-2xl filter transform scale-100 hover:scale-110 transition-transform duration-300">
+                </div>
+                <h2 id="modal-title" class="text-3xl sm:text-4xl font-extrabold mb-3 tracking-tight">Verdict</h2>
+                <div id="score-badge"
+                    class="px-4 py-1.5 rounded-full text-sm font-bold tracking-widest uppercase mb-4 shadow-sm border">
+                </div>
+                <p id="modal-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-md mx-auto"></p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+                <!-- Why this decision section -->
+                <div class="bg-slate-900/60 rounded-2xl p-5 border border-slate-700/50 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-slate-500" id="explanation-border"></div>
+                    <h3
+                        class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Detailed Analysis & Next Steps
+                    </h3>
+                    <div id="modal-explanation" class="text-sm sm:text-base text-slate-200 leading-relaxed space-y-3">
+                    </div>
+                </div>
+
+                <!-- Failures Section -->
+                <div id="failure-list"
+                    class="hidden bg-rose-950/20 rounded-2xl p-5 border border-rose-900/30 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-rose-500"></div>
+                    <h3
+                        class="text-[11px] sm:text-xs font-bold text-rose-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <span class="relative flex h-3 w-3">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+                        </span>
+                        Critical Red Flags Discovered
+                    </h3>
+                    <ul id="red-flags" class="text-sm text-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2"></ul>
+                </div>
+            </div>
+
+            <button onclick="closeModal()"
+                class="w-full py-4 sm:py-5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-lg sm:text-xl shadow-lg border border-slate-600 focus:outline-none focus:ring-4 focus:ring-slate-500/30 active:scale-[0.98] transition-all flex justify-center items-center gap-2">
+                Close & Start New Inspection
+                <svg class="w-5 h-5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Action Bar -->
+    <div
+        class="fixed bottom-0 left-0 w-full p-4 sm:p-6 pb-6 sm:pb-8 bg-gradient-to-t from-[#0f111a] via-[#0f111a]/90 to-transparent z-40 flex justify-center pointer-events-none">
+        <button id="show-result-btn" disabled
+            class="w-full max-w-xl py-4 sm:py-5 rounded-2xl sm:rounded-[1.5rem] bg-slate-800 text-slate-400 font-bold shadow-2xl opacity-60 cursor-not-allowed transition-all duration-300 text-base sm:text-lg tracking-wide border border-slate-700 pointer-events-auto transform translate-y-0 relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 opacity-0 transition-opacity duration-300"
+                id="btn-gradient"></div>
+            <span class="relative z-10 flex items-center justify-center gap-2">
+                <span id="btn-text">Complete All 25 Inspects to See Result</span>
+                <svg id="btn-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </span>
+        </button>
+    </div>
+
+    <script>
+        const checkpoints = [
+            { id: 1, title: "Body & Screen Hinges", guide: "Carefully open and close the laptop lid multiple times. The movement should feel buttery smooth, with consistent resistance throughout the motion. It shouldn't be too stiff to open, nor too loose. Watch the bottom base—it shouldn't lift up excessively. If you hear any clicking, snapping, or cracking sounds, or if the screen wobbles significantly and falls backward when tapped, the hinges are heavily damaged or broken. Hinge repairs can often mean replacing the entire screen cover, which is wildly expensive." },
+            { id: 2, title: "Passwords & Admin Locks", guide: "Turn on the laptop. If you are immediately greeted by a BIOS password screen, or if Windows loads but requires a company login (often marked as 'Managed by your organization' or showing a corporate logo), immediately walk away. Do NOT buy it. This means the laptop is either stolen or was never properly decommissioned from a business. Even if the seller says they will 'give you the password later', do not trust it. A locked motherboard is completely useless." },
+            { id: 3, title: "Screen Pixels & Light Bleed", guide: "Plug in your pendrive and run the 'IsMyLcdOK' application. This tool flashes full-screen solid colors. While the screen is completely white, look very closely for tiny black specks (dead pixels) or bright white spots (pressure marks from someone pressing too hard on the lid). While the screen is completely black, look around the edges for thick yellow or white light bleeding out. Even a single permanently dead pixel right in the center of the screen will aggressively annoy you." },
+            { id: 4, title: "Keyboard Typing Integrity", guide: "Do not just press a few keys. Open up 'Notepad'. Systematically type every single letter from A to Z, then all numbers from 0 to 9. Press Shift, Ctrl, Alt, Enter, Backspace, and the Spacebar multiple times everywhere along their length. If a key feels 'mushy', gets stuck down, fails to register instantly, or types two letters at once (e.g., pressing 'A' types 'AA'), there is underlying liquid damage or mechanical failure. Replacing modern laptop keyboards often requires major disassembly." },
+            { id: 5, title: "Keyboard Illumination", guide: "If the seller advertised a backlit keyboard, test it in a dimly lit area if possible. Find the keyboard brightness key (usually on the F-row, like F5 or F7, sometimes paired with 'Fn'). Turn the brightness to maximum. Look across the entire keyboard to ensure every single zone and letter is lighting up evenly. If a massive cluster of keys is physically dark, the thin internal LED flex layer is damaged, which cannot be fixed without buying a totally new keyboard assembly." },
+            { id: 6, title: "Touchpad Tracking & Clicks", guide: "Gently glide your finger across the entire surface of the touchpad, from corner to extreme corner. The mouse pointer must follow your finger smoothly without any jumping, lagging, skipping, or freezing. Tap lightly on different areas of the pad to check for 'dead spots' that ignore your touch. Finally, physically press down firmly on the bottom-left and bottom-right corners. They should feel tactile and responsive, not 'spongy', jammed, or double-clicking." },
+            { id: 7, title: "Processor Scams (CPU)", guide: "Open the 'CPU-Z' tool from your USB drive. Look at the 'Name' and 'Specification' fields on the first tab. It MUST exactly match the processor model you are paying for (e.g., 'Intel Core i7-1165G7' or 'AMD Ryzen 5 5600H'). Be extremely careful if the name includes the letters 'ES' (Engineering Sample) or 'QS' (Qualification Sample)—these are pre-production beta chips that are severely unstable, illegal to mass-sell, and prone to random blue-screens." },
+            { id: 8, title: "Storage Space Deficits", guide: "Open 'This PC' or 'My Computer'. Right-click on 'Local Disk (C:)' and select Properties. Look at the 'Capacity' number. Note that a 512GB drive will mathematically show around 476GB of usable space in Windows, which is perfectly normal. However, if you are supposed to be buying a 512GB laptop and the system only shows 230GB of total combined capacity, the seller has secretly swapped in a cheaper, smaller drive to scam you." },
+            { id: 9, title: "Storage Drive Lifespan", guide: "Open the 'CrystalDiskInfo' app from your USB drive. This tool pulls the internal smart diagnostic sensors of the hard drive or SSD. Look at the large 'Health Status' box on the left side. It MUST say 'Good' in a blue box. If the box says 'Caution' (Yellow warning) or 'Bad' (Red warning), the drive is actively degrading and could completely die at any moment, destroying all your personal files forever. You would need to buy a new drive immediately." },
+            { id: 10, title: "Battery Wear Level", guide: "Click on the Windows Start Menu, type 'cmd', and open the Command Prompt. Type this exact command: 'powercfg /batteryreport' and press Enter. It will tell you a report was saved in a folder. Open that HTML file in a web browser. Scroll down to 'Installed Batteries'. Compare the 'Design Capacity' (what it had brand new) to the 'Full Charge Capacity' (what it can hold right now). If the full capacity is less than 65% of the design capacity, the battery is severely degraded and needs replacing." },
+            { id: 11, title: "Charger Authenticity", guide: "Plug the charger into the laptop and then into a wall outlet. Ensure the battery icon in the bottom-right corner changes to a plug and says 'Charging'. Wait about 10 minutes. Feel the rectangular “brick” part of the charger. It should get slightly warm, but if it is blisteringly hot to the touch, smells faintly of melting plastic, or makes an audible buzzing/hissing electrical noise, it is likely a dangerous aftermarket knockoff that will fry the laptop's motherboard." },
+            { id: 12, title: "Severe Overheating Check", guide: "Open 'HWiNFO' from your USB drive, select 'Sensors-only', and run it. Scroll down to the heavily colored CPU temperature section. While the laptop is just sitting there doing absolutely nothing (idle), the temperature should generally be between 35°C and 55°C. If the temperature is sitting at 80°C to 95°C while you are just moving the mouse on the desktop, the internal cooling system is clogged with dense dust or the thermal paste is dead. It will throttle and shut down." },
+            { id: 13, title: "Cooling Fan Destruction", guide: "Put your ear within a few inches of the air exhaust vents (usually located on the sides or the back edge near the hinges). You should hear a soft, consistent 'whooshing' sound of air moving. If you hear harsh grinding, aggressive clicking, rattling, or an extremely high-pitched mechanical whining noise, the fan's tiny bearings are completely destroyed. Fixing a fan requires tearing down the whole laptop, and leaving it broken will kill the processor via heat." },
+            { id: 14, title: "Wi-Fi Stability Test", guide: "Turn on the Mobile Hotspot on your smartphone. Connect the laptop to your phone's Wi-Fi network. Walk about 10 to 15 feet away if you can. Open the web browser, go to YouTube, and try to stream a 1080p high-definition video. The video should play totally smoothly without constant buffering, and the Wi-Fi icon at the bottom right should remain solid. If the Wi-Fi drops randomly or acts completely invisible, the internal wireless networking card is busted." },
+            { id: 15, title: "Bluetooth & Antennas", guide: "Click the Windows Start button, type 'Bluetooth', and open the Bluetooth settings. Make sure the toggle switch is turned 'On'. Put your own wireless earbuds or your smartphone into pairing mode. Click 'Add Bluetooth or other device'. If the laptop spins an infinite loading circle and cannot locate ANY devices nearby, or if the Bluetooth toggle switch is completely missing from Windows overall, the internal wireless communication chip is physically damaged." },
+            { id: 16, title: "Webcam Quality Check", guide: "Click the Windows Start button and type 'Camera' to open the built-in application. Look closely at the live video feed of yourself. It should be relatively clear and colorful. If the image is extremely cloudy, blurry, or washed out, there may be permanent deep scratches or trapped dust inside the sealed lens assembly. If the screen is completely pitch black, physically check if the laptop has a sliding 'privacy shutter' blocking the lens, or if it's disabled via a keyboard shortcut." },
+            { id: 17, title: "Microphone Array Test", guide: "Open the 'Voice Recorder' (or 'Sound Recorder' on newer Windows) app. Click the big red Record button and speak loudly and clearly into the laptop from a normal sitting distance for about 10 seconds. Play the recording back. Your voice should carry clearly. If the playback sounds like you are trapped underwater, if there is overwhelming electric static/hissing, or if there is zero audio recorded at all, the tiny microphone modules are defective." },
+            { id: 18, title: "Speaker Blowout Test", guide: "Go to YouTube and search for a bass-heavy music track or an intense action movie trailer. Turn the Windows volume slider all the way up to 100%. Listen very closely left and right. The audio should maintain clarity even at max volume. If you prominently hear 'crackling', harsh mechanical buzzing, or physical rattling coming from inside the plastic chassis, the delicate paper speaker cones have 'blown' (torn). Extreme muffled audio indicates historic liquid spills over the keyboard." },
+            { id: 19, title: "Testing Every USB Port", guide: "Take your USB pendrive and physically plug it firmly into the first USB port. Wait for Windows to make the 'device connected' chime and for the folder window to appear. Safely eject the drive, and repeat this exact same process for EVERY SINGLE USB port on the left, right, and back of the machine. An entirely dead USB port often indicates incredibly complex, localized motherboard circuit damage that practically cannot be fixed without a soldering expert." },
+            { id: 20, title: "Audio Jack Solder Check", guide: "Locate the 3.5mm circular audio jack and plug a standard pair of wired headphones into it. Play continuous music. First, make sure the sound securely transferred from the external speakers into the headphones. Second, gently wiggle the headphone cable left and right directly at the connection point. If the audio aggressively cuts out, pops with static, or only plays randomly in one ear when you wiggle it, the internal soldering holding the jack to the motherboard is cracking." },
+            { id: 21, title: "Windows License Authenticity", guide: "Navigate to Windows Settings > Update & Security > Activation (or System > Activation). Look intently at the 'Activation state'. It MUST state 'Windows is activated with a digital license'. If you see angry red text indicating 'Windows is not activated', or a warning banner stating 'Your Windows license will expire soon', the seller explicitly installed a pirated or temporary corporate copy of Windows. You will eventually lose vital access to security updates and customization features." },
+            { id: 22, title: "Dedicated Graphics (GPU)", guide: "If you are intentionally paying extra for a 'Gaming' or 'Video Editing' laptop, open the 'GPU-Z' application from your USB. Select your dedicated high-power graphics card (like an Nvidia RTX 4060) from the dropdown at the bottom left. The primary name field MUST NOT say the word '[FAKE]'. Look at the 'Memory Size' value to ensure it has the exact correct amount of VRAM (e.g., 8192 MB = 8GB). Fraudulent sellers commonly flash fake names onto ancient graphics chips." },
+            { id: 23, title: "Screen Wobble & Rigidity", guide: "Open the display lid to an incredibly normal 90-degree straight upright position. Gently poke the top edge of the screen backwards with your index finger. It is totally normal for modern thin screens to bounce slightly, but it should quickly come back to a firm, rigid stop. If the entire display pane continues to violently wobble back and forth like a loose pendulum, or if carefully tilting the laptop forward causes the screen to slam shut by gravity, the internal brackets are shot." },
+            { id: 24, title: "The Internal Smell Test", guide: "It might make you look extremely strange in public, but lean down and put your nose right up against the laptop's rear exhaust vents and inhale quickly. Safe electronic components share a specific neutral, metallic, ozone smell. If you immediately smell harsh burning plastic, acrid smoke, or a distinctively sickly-sweet chemical odor, STOP IMMEDIATELY. This aggressively indicates that a crucial component has melted, or an amateur shop performed sketchy motherboard heat blasts." },
+            { id: 25, title: "Chassis Screws & Tampering", guide: "Close the laptop lid cleanly, flip the entire machine upside down, and inspect the outer bottom casing under direct light. Count the tiny screw holes. Are there crucial screws totally missing? Look painfully closely at the microscopic cross heads of the remaining screws. If the metal shapes are rounded out, stripped bright metallic silver, or heavily scratched around the edges, someone forced this laptop open using the wrong tools. This heavily implies chaotic, amateur interior repairs." }
+        ];
+
+        const container = document.getElementById('checklist-container');
+
+        checkpoints.forEach((cp, i) => {
+            const card = document.createElement('div');
+            card.className = 'glass-card rounded-[1.5rem] p-5 md:p-6 transition-all duration-300 hover:border-indigo-500/30 hover:shadow-[0_8px_30px_rgba(99,102,241,0.1)] group relative z-10';
+            card.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 class="font-bold text-slate-100 flex items-center gap-3 text-base md:text-lg">
+                        <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 font-mono text-sm border border-indigo-500/30 shrink-0">
+                            ${String(cp.id)}
+                        </span> 
+                        ${cp.title}
+                    </h3>
+                </div>
+                
+                <details class="mb-5 group/detail bg-slate-900/60 rounded-2xl border border-slate-700/50 overflow-hidden transition-all duration-300">
+                    <summary class="p-3.5 sm:p-4 text-[11px] sm:text-xs font-bold uppercase tracking-widest text-indigo-400 cursor-pointer flex items-center justify-between select-none hover:bg-slate-800/80 transition-colors">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-indigo-500/70" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Understand How to Check This
+                        </span>
+                        <div class="w-6 h-6 rounded-full bg-indigo-500/10 flex items-center justify-center transform group-open/detail:rotate-180 transition-transform duration-300">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </summary>
+                    <div class="p-4 pt-0 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-700/30 bg-slate-800/20">
+                        <p class="pt-3">${cp.guide}</p>
+                    </div>
+                </details>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 lg:gap-4 relative z-0">
+                    <div class="relative group/opt">
+                        <input type="radio" name="r${i}" id="r${i}a" value="2" class="radio-btn peer">
+                        <label for="r${i}a" style="--color-rgb: 16, 185, 129" class="radio-label flex items-center justify-center w-full py-3.5 sm:py-4 rounded-xl border-2 border-slate-700/80 text-xs sm:text-[13px] font-bold tracking-wide text-slate-400 peer-checked:text-emerald-400 peer-checked:border-emerald-500/70 peer-checked:bg-emerald-500/10 transition-all cursor-pointer hover:border-slate-500 bg-slate-800/40 select-none">
+                            <span class="mr-2 opacity-0 -ml-4 peer-checked:opacity-100 peer-checked:ml-0 transition-all duration-200">✓</span>
+                            Perfect
+                        </label>
+                    </div>
+                    <div class="relative group/opt">
+                        <input type="radio" name="r${i}" id="r${i}b" value="1" class="radio-btn peer">
+                        <label for="r${i}b" style="--color-rgb: 245, 158, 11" class="radio-label flex items-center justify-center w-full py-3.5 sm:py-4 rounded-xl border-2 border-slate-700/80 text-xs sm:text-[13px] font-bold tracking-wide text-slate-400 peer-checked:text-amber-400 peer-checked:border-amber-500/70 peer-checked:bg-amber-500/10 transition-all cursor-pointer hover:border-slate-500 bg-slate-800/40 select-none">
+                            <span class="mr-2 opacity-0 -ml-4 peer-checked:opacity-100 peer-checked:ml-0 transition-all duration-200">!</span>
+                            Decent
+                        </label>
+                    </div>
+                    <div class="relative group/opt">
+                        <input type="radio" name="r${i}" id="r${i}c" value="0" class="radio-btn peer">
+                        <label for="r${i}c" style="--color-rgb: 244, 63, 94" class="radio-label flex items-center justify-center w-full py-3.5 sm:py-4 rounded-xl border-2 border-slate-700/80 text-xs sm:text-[13px] font-bold tracking-wide text-slate-400 peer-checked:text-rose-400 peer-checked:border-rose-500/70 peer-checked:bg-rose-500/10 transition-all cursor-pointer hover:border-slate-500 bg-slate-800/40 select-none">
+                            <span class="mr-2 opacity-0 -ml-4 peer-checked:opacity-100 peer-checked:ml-0 transition-all duration-200">✕</span>
+                            Not Okay
+                        </label>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        const inputs = document.querySelectorAll('input[type="radio"]');
+        const showResultBtn = document.getElementById('show-result-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        const btnGradient = document.getElementById('btn-gradient');
+        const usbCheckbox = document.getElementById('usb-ready');
+
+        function updateProgress() {
+            // Count unique answered groups
+            const checkedCount = document.querySelectorAll('input[type="radio"]:checked').length;
+            const progress = (checkedCount / 25) * 100;
+
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('progress-chip').innerText = `${checkedCount} / 25 Done`;
+
+            if (checkedCount === 25 && usbCheckbox.checked) {
+                showResultBtn.disabled = false;
+                showResultBtn.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-slate-800', 'text-slate-400', 'border-slate-700');
+                showResultBtn.classList.add('text-white', 'border-transparent', 'shadow-[0_10px_40px_-10px_rgba(168,85,247,0.8)]', 'hover:scale-[1.02]');
+                btnGradient.classList.remove('opacity-0');
+                btnGradient.classList.add('opacity-100');
+                btnText.innerText = "Analyze Complete Inspection Data";
+                btnIcon.classList.remove('hidden');
+            } else {
+                showResultBtn.disabled = true;
+                showResultBtn.classList.add('opacity-60', 'cursor-not-allowed', 'bg-slate-800', 'text-slate-400', 'border-slate-700');
+                showResultBtn.classList.remove('text-white', 'border-transparent', 'shadow-[0_10px_40px_-10px_rgba(168,85,247,0.8)]', 'hover:scale-[1.02]');
+                btnGradient.classList.remove('opacity-100');
+                btnGradient.classList.add('opacity-0');
+
+                if (!usbCheckbox.checked && checkedCount === 25) {
+                    btnText.innerText = "Confirm USB Tools Prepared (Top)";
+                } else {
+                    btnText.innerText = `Complete ${25 - checkedCount} More Inspections`;
+                }
+                btnIcon.classList.add('hidden');
+            }
+        }
+
+        inputs.forEach(input => input.addEventListener('change', updateProgress));
+        usbCheckbox.addEventListener('change', updateProgress);
+
+        const reasons = {
+            1: { fail: "Broken hinges will quickly destroy the delicate display cables inside or crack the screen frame, costing $150+ to replace.", warn: "Loose hinges indicate heavy wear. They will eventually loosen further, making the screen annoying to use." },
+            2: { fail: "A locked BIOS or Corporate Management lock means the motherboard is permanently restricted. You will not be able to reinstall Windows or use it. It's effectively an electronic brick.", warn: "There are lingering user accounts or PINs. You must fully factory reset this machine before trusting it with personal data." },
+            3: { fail: "Dead pixels or severe pressure marks cannot be fixed. You would have to live with a damaged display or pay $100+ for a whole new screen.", warn: "Light bleeding around the edges indicates the screen frame is slightly warped or low quality, which is distracting during dark movies." },
+            4: { fail: "Dead or sticking keys mean internal damage (often liquid spills). Modern laptops rivet the keyboard to the chassis, making replacements extremely costly.", warn: "Mushy feeling keys might mean crumbs or sticky residue under the keycaps. It's annoying to type on and could worsen over time." },
+            5: { fail: "Dead backlight zones mean the internal LED traces are severed. The only way to fix this is by completely disassembling the laptop to install a new keyboard.", warn: "Uneven lighting suggests heavy finger wear or a poor-quality replacement keyboard was installed in the past." },
+            6: { fail: "A malfunctioning or 'dead' touchpad often requires replacing the entire palmrest assembly. You cannot use the laptop comfortably on the go.", warn: "Spongy clicks or slight skipping means dust buildup or an internally swelling battery pressing against the fragile touchpad." },
+            7: { fail: "The processor does not match the seller's claims (or is a beta ES/QS chip). You are being actively scammed with cheaper, unstable, or fake hardware.", warn: "The processor model matches, but it may be heavily outdated and struggle with modern web browsing and multitasking." },
+            8: { fail: "The storage drive has significantly less capacity than advertised. The seller has secretly swapped out the original hardware for cheaper, smaller junk.", warn: "The storage is slightly smaller than expected, which could mean hidden recovery partitions or aggressive Windows bloatware taking up your space." },
+            9: { fail: "The storage drive is actively failing its internal health checks. It will die completely very soon, permanently erasing all your personal data.", warn: "The drive has a massive amount of running hours or wear. It still works, but its overall lifespan is significantly shortened." },
+            10: { fail: "The battery capacity is totally degraded. It won't hold a charge for long, essentially making it a desktop. Buying an authentic new battery will cost $60-$120+.", warn: "The battery has definitively lost a chunk of its original charge capacity. You will get noticeably fewer hours of use than expected." },
+            11: { fail: "A fake, unregulated bad charger can send massive electrical power spikes that will instantly fry the laptop's motherboard beyond repair.", warn: "The charger might be third-party or slightly worn. Be careful of loose or frayed charging cables that could cause sparks." },
+            12: { fail: "The processor is hitting near boiling temperatures while doing nothing. Extreme sustained heat will cause random shut downs and rapidly kill the motherboard.", warn: "The laptop runs hotter than normal. It likely needs to be opened up, fans cleaned out, and fresh thermal paste gently applied by a technician." },
+            13: { fail: "Grinding or rattling fans indicate shattered internal bearings. If the fan dies completely, the processor will cook itself to death.", warn: "The fans are louder than they should be or sound slightly rough, suggesting very strong dust buildup choking the air vents." },
+            14: { fail: "A broken Wi-Fi card means you cannot connect to the internet at all. You'd be forced to buy an annoying external USB Wi-Fi dongle just to get online.", warn: "The Wi-Fi drops occasionally or struggles with speed, which could mean bad internal antennas or software driver issues that are extremely frustrating." },
+            15: { fail: "Dead Bluetooth means you cannot connect wireless headphones, mice, or game controllers. The internal communication chip is fried.", warn: "Bluetooth connects but randomly drops or has incredibly short range, pointing to loose or severed antenna cables inside the screen housing." },
+            16: { fail: "A completely dead or heavily damaged webcam makes zoom meetings impossible. Replacing it requires dismantling the fragile, glued screen bezel.", warn: "The webcam image is intensely cloudy or dusty. It technically works, but you will look terrible and out of focus on video calls." },
+            17: { fail: "Dead or heavily static-filled microphones mean nobody will be able to hear you on calls unless you continually wear a bulky external headset.", warn: "The internal mic is very quiet or slightly muffled, which is deeply annoying for people trying to listen to you in quiet environments." },
+            18: { fail: "Crackling or severely distorted left/right audio means the physical speakers are blown. You cannot watch videos without harsh buzzing.", warn: "The audio is weak or lacking bass, meaning the internal speaker chambers might be loose or someone replaced them with low-quality generic parts." },
+            19: { fail: "A completely dead USB port is a massive red flag for severe localized motherboard damage. It cannot be fixed without highly expensive expert micro-soldering.", warn: "A USB port feels very loose or requires aggressive wiggling to connect, which means its internal soldering is weakening and will eventually snap clean off." },
+            20: { fail: "An audio jack that violently cuts out when lightly wiggled is detaching completely from the main board. You won't be able to use standard headphones.", warn: "There's noticeable background static when turning the headphone plug, suggesting heavy compacted dirt or slight corrosion inside the tiny port." },
+            21: { fail: "The Windows software is illegally pirated or heavily expired. Once totally blocked, you will get a permanent watermark and lose access to all critical security updates.", warn: "Windows is technically activated, but it might be a suspiciously cheap volume key. Ensure it firmly says 'digitally linked' to your Microsoft Account." },
+            22: { fail: "The graphics card says [FAKE] or shows the wrong specs. You are paying a high premium for gaming power but getting scammed with a worthless, ancient microchip.", warn: "The GPU runs uncomfortably hotter than expected or has completely corrupted display drivers installed. It desperately needs thorough testing inside an actual game." },
+            23: { fail: "A violently wobbly screen that slowly falls shut by gravity means the internal metal brackets have snapped off. It's incredibly frustrating to type with.", warn: "There is slight, unusual extra looseness in the screen lid. It isn't completely broken yet, but it feels distinctly cheap, worn, and weak." },
+            24: { fail: "A strong smell of burnt plastic or acrid chemicals means a core power component has critically overheated and melted. The entire laptop is a ticking fire hazard.", warn: "It smells extremely heavily of dust, dampness, or cigarette smoke, meaning it lived its life in a bad environment and is filthy internally." },
+            25: { fail: "Violently stripped, damaged, or totally missing screws prove a random amateur aggressively forced their way into the laptop, heavily risking permanent internal electronic damage.", warn: "There are a few mismatched screws. Someone likely opened it to upgrade RAM or storage, but didn't care enough to put the correct, original screws back properly." }
+        };
+
+        showResultBtn.addEventListener('click', () => {
+            let score = 0;
+            let criticals = [];
+            let warnings = [];
+
+            checkpoints.forEach((cp, i) => {
+                const radio = document.querySelector(`input[name="r${i}"]:checked`);
+                if (radio) {
+                    const val = parseInt(radio.value);
+                    score += val;
+                    if (val === 0) criticals.push({ title: cp.title, fail: reasons[cp.id].fail });
+                    if (val === 1) warnings.push({ title: cp.title, warn: reasons[cp.id].warn });
+                }
+            });
+
+            const modal = document.getElementById('result-modal');
+            const icon = document.getElementById('verdict-icon');
+            const title = document.getElementById('modal-title');
+            const badge = document.getElementById('score-badge');
+            const desc = document.getElementById('modal-desc');
+            const explanation = document.getElementById('modal-explanation');
+            const expBorder = document.getElementById('explanation-border');
+            const redFlags = document.getElementById('red-flags');
+            const failureContainer = document.getElementById('failure-list');
+
+            let dynamicExplanation = "";
+
+            if (criticals.length > 0) {
+                dynamicExplanation += `<p class="font-bold text-rose-400 mb-2">CRITICAL FAILURES (Why you must walk away):</p><ul class="list-disc pl-5 space-y-3 mb-5">`;
+                criticals.forEach(c => {
+                    dynamicExplanation += `<li><strong>${c.title}:</strong> ${c.fail}</li>`;
+                });
+                dynamicExplanation += `</ul>`;
+
+                failureContainer.classList.remove('hidden');
+                redFlags.innerHTML = criticals.map(c => `<li class="flex items-center gap-2" title="${c.fail}"><svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg><span class="truncate">${c.title}</span></li>`).join('');
+            } else {
+                failureContainer.classList.add('hidden');
+            }
+
+            if (warnings.length > 0) {
+                dynamicExplanation += `<p class="font-bold text-amber-400 mb-2">WARNINGS (What needs fixing):</p><ul class="list-disc pl-5 space-y-3 mb-5">`;
+                warnings.forEach(w => {
+                    dynamicExplanation += `<li><strong>${w.title}:</strong> ${w.warn}</li>`;
+                });
+                dynamicExplanation += `</ul>`;
+            }
+
+            // Logic tailored for comprehensive financial/hardware risk assessment
+            if (criticals.length >= 3 || score < 35) {
+                icon.innerText = "🛑";
+                title.innerText = "Walk Away. Do Not Buy.";
+                title.className = "text-3xl sm:text-4xl font-extrabold mb-3 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-red-600";
+                badge.innerText = `Critical Risk: Score ${score}/50`;
+                badge.className = "px-4 py-1.5 rounded-full text-sm font-bold tracking-widest uppercase mb-4 shadow-sm border border-rose-500/30 bg-rose-500/10 text-rose-400";
+                expBorder.className = "absolute top-0 left-0 w-1.5 h-full bg-rose-500";
+                desc.innerText = "This machine has crossed the threshold into essentially being electronic waste.";
+
+                explanation.innerHTML = dynamicExplanation + `
+                    <p class="mt-4 pt-4 border-t border-slate-700/50 text-rose-300"><strong>Financial Impact:</strong> If you buy this, you will immediately have to spend a significant amount of your own money to make it usable. It is absolutely not worth the price the seller is asking, even if they claim "it's an easy fix." Put the laptop down politely and walk away.</p>
+                `;
+            } else if (criticals.length > 0 || score < 45) {
+                icon.innerText = "⚠️";
+                title.innerText = "Negotiate a Strict Discount";
+                title.className = "text-3xl sm:text-4xl font-extrabold mb-3 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500";
+                badge.innerText = `Moderate Risk: Score ${score}/50`;
+                badge.className = "px-4 py-1.5 rounded-full text-sm font-bold tracking-widest uppercase mb-4 shadow-sm border border-amber-500/30 bg-amber-500/10 text-amber-400";
+                expBorder.className = "absolute top-0 left-0 w-1.5 h-full bg-amber-500";
+                desc.innerText = "The core system is functional, but it is definitely showing its age and has prominent flaws.";
+
+                explanation.innerHTML = dynamicExplanation + `
+                    <p class="mt-4 pt-4 border-t border-slate-700/50 text-amber-200"><strong>Your Strategy:</strong> Do not pay the original asking price. Show the seller the exact problems listed above. Use this tangible proof to politely demand a 15% to 25% price reduction. Explain clearly that their asking price reflects a 'perfect condition' unit, and the discount is strictly to cover the imminent repair bills you are inheriting.</p>
+                `;
+            } else {
+                icon.innerText = "✨";
+                title.innerText = "Excellent Find. Approved!";
+                title.className = "text-3xl sm:text-4xl font-extrabold mb-3 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400";
+                badge.innerText = `Peak Condition: Score ${score}/50`;
+                badge.className = "px-4 py-1.5 rounded-full text-sm font-bold tracking-widest uppercase mb-4 shadow-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-400";
+                expBorder.className = "absolute top-0 left-0 w-1.5 h-full bg-emerald-500";
+                desc.innerText = "This laptop has passed an intensely rigorous 25-point inspection. It is in stellar condition.";
+
+                explanation.innerHTML = `
+                    <p><strong>The Final Verdict:</strong> You have successfully checked all the critical failure points—the processor thermals, the screen health, the battery degradation, and the physical motherboard ports—and everything has come back clean.</p>
+                    <p class="mt-2 text-teal-200"><strong>Why this matters:</strong> This actively proves that the previous owner treated this machine with high respect, kept it clean, and did not abuse it. You will not have to waste money on surprise emergency repairs next week.</p>
+                    <p class="mt-2 font-semibold">If the seller's price is fair for the market, you can complete this transaction with profound peace of mind. Exceptional job doing your homework!</p>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            // Slight delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+            }, 10);
+            document.body.classList.add('modal-active');
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('result-modal');
+            modal.classList.remove('opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.classList.remove('modal-active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300); // Wait for transition
+
+            // Uncheck everything to start fresh
+            inputs.forEach(input => input.checked = false);
+            usbCheckbox.checked = false;
+            updateProgress();
+        }
+    </script>
+</body>
+
+</html>
